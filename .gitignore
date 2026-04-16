@@ -1,0 +1,56 @@
+# =========================
+# Maven / build
+# =========================
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# =========================
+# NetBeans
+# =========================
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Configuración privada/local de NetBeans
+nbproject/private/
+
+# Archivos temporales de bloqueo / cache
+build/
+out/
+
+# =========================
+# IDEs adicionales
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# Archivos temporales / respaldo
+# =========================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Variables o config sensible local
+# =========================
+.env
+.env.*
