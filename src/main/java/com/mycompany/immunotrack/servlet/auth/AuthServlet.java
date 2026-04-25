@@ -71,10 +71,6 @@ public class AuthServlet extends HttpServlet {
                 logout(request, response);
                 break;
 
-            case "menu":
-                mostrarMenu(request, response);
-                break;
-
             default:
                 mostrarLogin(request, response);
                 break;
@@ -169,21 +165,6 @@ public class AuthServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/views/auth/restablecer-password.jsp").forward(request, response);
     }
 
-    /**
-     * Muestra el menú interno.
-     * Esta acción ya exige una sesión válida.
-     */
-    private void mostrarMenu(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        HttpSession session = request.getSession(false);
-
-        if (session == null || session.getAttribute("usuarioSesion") == null) {
-            response.sendRedirect(request.getContextPath() + "/AuthServlet?accion=login");
-            return;
-        }
-
-        request.getRequestDispatcher("/WEB-INF/views/paciente/menu.jsp").forward(request, response);
-    }
 
     /**
      * Cierra la sesión actual y devuelve al login.
@@ -221,7 +202,7 @@ public class AuthServlet extends HttpServlet {
         session.setAttribute("usuarioSesion", usuario);
         session.setAttribute("doctorSesion", doctor);
 
-        response.sendRedirect(request.getContextPath() + "/AuthServlet?accion=menu");
+        response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=menu");
     }
 
     /**

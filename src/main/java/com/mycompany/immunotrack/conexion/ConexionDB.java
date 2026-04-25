@@ -26,7 +26,7 @@ public class ConexionDB {
             "jdbc:mysql://localhost:3306/immuno_track?useSSL=false&serverTimezone=UTC";
 
     /**
-     * Usuario configurado para acceder a MySQL.
+     * Usuario configurado para acceder a MySQL. 
      */
     private static final String USER = "root";
 
@@ -35,7 +35,7 @@ public class ConexionDB {
      *
      * Debe ser reemplazada por la credencial real del entorno local.
      */
-    private static final String PASSWORD = "TU_PASSWORD_AQUI";
+    private static final String PASSWORD = "1234";
 
     /**
      * Carga explícitamente el driver JDBC de MySQL al iniciar la clase.

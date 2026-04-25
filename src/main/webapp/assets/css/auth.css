@@ -359,3 +359,130 @@ body.auth-body {
         font-size: 1.9rem;
     }
 }
+
+/*
+    =========================================================
+    Logo institucional en pantallas de acceso
+    =========================================================
+    Se usa en login y registro de cuenta.
+*/
+
+.auth-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.auth-brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-brand-separator {
+    width: 1px;
+    height: 38px;
+    background: rgba(31, 41, 51, 0.16);
+}
+
+.auth-brand-text {
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--imt-text-main);
+}
+
+
+/*
+    Ajuste final del logo en pantallas de acceso.
+    Mantiene el logo proporcional y alineado junto al texto IMT.
+*/
+
+.auth-brand-lockup {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.auth-brand-lockup .auth-brand-logo {
+    width: 120px !important;
+    height: 120px  !important;
+    max-width: 120px  !important;
+    max-height: 120px  !important;
+    object-fit: contain;
+    display: block;
+    flex: 0 0 120px ;
+}
+
+.auth-brand-lockup .auth-brand-separator {
+    width: 1px;
+    height: 38px;
+    background: rgba(31, 41, 51, 0.16);
+    flex: 0 0 1px;
+}
+
+.auth-brand-lockup .auth-brand-text {
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--imt-text-main);
+}
+
+/* =========================================================
+   Logo institucional en pantallas de acceso
+   Login / Registro doctor
+   ========================================================= */
+
+.auth-panel-inner .auth-brand-lockup {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    margin-bottom: 18px !important;
+}
+
+.auth-panel-inner .auth-brand-logo-box {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 52px !important;
+    overflow: visible !important;
+}
+
+.auth-panel-inner .auth-brand-logo-box .auth-brand-logo {
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: contain !important;
+    display: block !important;
+    transform: scale(2.5);
+    transform-origin: center;
+}
+
+.auth-panel-inner .auth-brand-separator {
+    width: 1px !important;
+    height: 42px !important;
+    background: rgba(31, 41, 51, 0.16) !important;
+    flex: 0 0 1px !important;
+}
+
+.auth-panel-inner .auth-brand-text {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 3rem !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.05em !important;
+    color: var(--imt-text-main) !important;
+}

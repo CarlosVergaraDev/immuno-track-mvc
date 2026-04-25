@@ -17,29 +17,47 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Servlet principal del módulo paciente.
+ * Servlet principal del módulo de pacientes.
  *
- * Responsabilidad:
- * - mostrar menú interno con pacientes
- * - abrir formulario de nuevo paciente
- * - guardar paciente
- * - listar pacientes del doctor autenticado
- * - buscar paciente por documento
- * - abrir perfil de paciente
- * - editar paciente
- * - actualizar paciente
- * - eliminar paciente
+ * Función dentro del patrón MVC:
+ * - Recibe las solicitudes HTTP relacionadas con pacientes.
+ * - Interpreta la acción solicitada por el usuario.
+ * - Delega la lógica de negocio a PacienteService.
+ * - Carga catálogos mediante CatalogoService.
+ * - Redirige o reenvía hacia las vistas JSP correspondientes.
  *
- * Importante:
- * - este servlet asume que la sesión ya fue validada por AuthFilter
- * - trabaja siempre bajo el contexto del doctor autenticado
+ * En esta versión se utiliza una vista reutilizable:
+ * - registro-paciente.jsp
+ *
+ * Esa misma JSP cubre:
+ * - nuevo paciente
+ * - visualización de paciente
+ * - edición de paciente
  */
 @WebServlet("/PacienteServlet")
 public class PacienteServlet extends HttpServlet {
 
+    /**
+     * Servicio encargado de las reglas de negocio del paciente.
+     */
     private final PacienteService pacienteService = new PacienteService();
+
+    /**
+     * Servicio encargado de cargar catálogos para los formularios.
+     */
     private final CatalogoService catalogoService = new CatalogoService();
 
+    /**
+     * Procesa solicitudes GET.
+     *
+     * Acciones principales:
+     * - menu
+     * - listar
+     * - nuevo
+     * - ver
+     * - editar
+     * - eliminar
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -60,7 +78,7 @@ public class PacienteServlet extends HttpServlet {
                     break;
 
                 case "listar":
-                    listarPacientes(request, response);
+                    mostrarMenu(request, response);
                     break;
 
                 case "nuevo":
@@ -85,10 +103,18 @@ public class PacienteServlet extends HttpServlet {
             }
 
         } catch (IllegalArgumentException e) {
-            manejarErrorGet(request, response, accion, e.getMessage());
+            manejarErrorGet(request, response, e.getMessage());
         }
     }
 
+    /**
+     * Procesa solicitudes POST.
+     *
+     * Acciones principales:
+     * - guardar
+     * - buscarPorDocumento
+     * - actualizar
+     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -123,51 +149,47 @@ public class PacienteServlet extends HttpServlet {
     }
 
     /**
-     * Muestra el menú interno del módulo paciente.
+     * Muestra el menú principal del sistema.
      *
-     * En esta primera versión del flujo, el menú también carga la lista
-     * de pacientes del doctor para alimentar la navegación lateral futura.
+     * En esta pantalla se carga:
+     * - doctor autenticado desde sesión
+     * - lista lateral de pacientes
+     * - área de trabajo inicial
      */
     private void mostrarMenu(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         Doctor doctorSesion = obtenerDoctorSesion(request);
-        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorSesion.getId());
 
+        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorSesion.getId());
         request.setAttribute("listaPacientes", lista);
+
         request.getRequestDispatcher("/WEB-INF/views/paciente/menu.jsp").forward(request, response);
     }
 
     /**
-     * Muestra una vista de listado más explícita de pacientes.
+     * Abre el formulario de nuevo paciente.
      *
-     * Aunque el menú interno también puede contener pacientes en sidebar,
-     * esta acción deja listo el caso de uso de listado formal.
-     */
-    private void listarPacientes(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-
-        Doctor doctorSesion = obtenerDoctorSesion(request);
-        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorSesion.getId());
-
-        request.setAttribute("listaPacientes", lista);
-        request.getRequestDispatcher("/WEB-INF/views/paciente/lista-pacientes.jsp").forward(request, response);
-    }
-
-    /**
-     * Muestra el formulario de nuevo paciente.
-     *
-     * Aquí se cargan todos los catálogos necesarios para poblar los combos.
+     * Esta acción usa registro-paciente.jsp sin objeto paciente,
+     * por lo tanto la vista entiende que está en modo nuevo.
      */
     private void mostrarFormularioNuevo(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        Doctor doctorSesion = obtenerDoctorSesion(request);
+
         cargarCatalogosPaciente(request);
+        cargarListaPacientes(request, doctorSesion.getId());
+
         request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
     }
 
     /**
-     * Abre el perfil o vista de detalle de un paciente específico.
+     * Abre el registro de un paciente ya creado.
+     *
+     * La misma JSP se usa en modo vista:
+     * - campos deshabilitados
+     * - botones Eliminar / Editar / Guardar deshabilitado
      */
     private void verPaciente(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -178,14 +200,21 @@ public class PacienteServlet extends HttpServlet {
         Paciente paciente = pacienteService.obtenerPacientePorId(idPaciente, doctorSesion.getId());
 
         request.setAttribute("paciente", paciente);
-        request.getRequestDispatcher("/WEB-INF/views/paciente/perfil-paciente.jsp").forward(request, response);
+
+        cargarCatalogosPaciente(request);
+        cargarListaPacientes(request, doctorSesion.getId());
+
+        request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
     }
 
     /**
-     * Muestra el formulario de edición del paciente.
+     * Abre el formulario de edición de paciente.
      *
-     * En esta fase reutilizamos la misma JSP de registro para edición,
-     * cargándola con el paciente existente y los catálogos.
+     * La vista recibe:
+     * - el paciente cargado
+     * - modoEdicion = true
+     *
+     * Con eso la JSP habilita los campos y permite guardar cambios.
      */
     private void mostrarFormularioEdicion(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -197,13 +226,18 @@ public class PacienteServlet extends HttpServlet {
 
         request.setAttribute("paciente", paciente);
         request.setAttribute("modoEdicion", true);
+
         cargarCatalogosPaciente(request);
+        cargarListaPacientes(request, doctorSesion.getId());
 
         request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
     }
 
     /**
-     * Procesa el guardado de un nuevo paciente.
+     * Registra un nuevo paciente.
+     *
+     * Los datos se reciben desde registro-paciente.jsp.
+     * La validación principal queda en PacienteService.
      */
     private void guardarPaciente(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
@@ -230,13 +264,17 @@ public class PacienteServlet extends HttpServlet {
                 RequestUtil.param(request, "email")
         );
 
-        response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=listar");
+        /*
+         * Después de guardar se vuelve al menú.
+         * Allí se recarga la lista lateral de pacientes.
+         */
+        response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=menu");
     }
 
     /**
-     * Procesa la búsqueda principal por documento/cédula.
+     * Busca un paciente por número de documento.
      *
-     * Si encuentra coincidencia, abre el perfil del paciente.
+     * Si lo encuentra, redirige a la vista del paciente cargado.
      */
     private void buscarPorDocumento(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
@@ -252,7 +290,10 @@ public class PacienteServlet extends HttpServlet {
     }
 
     /**
-     * Procesa la actualización de un paciente existente.
+     * Actualiza los datos de un paciente existente.
+     *
+     * La acción conserva el contexto del doctor autenticado
+     * para evitar modificar registros que no pertenecen a su cuenta.
      */
     private void actualizarPaciente(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
@@ -288,11 +329,16 @@ public class PacienteServlet extends HttpServlet {
                 estado
         );
 
+        /*
+         * Después de actualizar se vuelve al registro cargado del paciente.
+         */
         response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=ver&id=" + idPaciente);
     }
 
     /**
-     * Procesa la eliminación de un paciente.
+     * Elimina un paciente.
+     *
+     * La eliminación se valida por doctor autenticado desde el service/DAO.
      */
     private void eliminarPaciente(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
@@ -302,13 +348,19 @@ public class PacienteServlet extends HttpServlet {
 
         pacienteService.eliminarPaciente(idPaciente, doctorSesion.getId());
 
-        response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=listar");
+        response.sendRedirect(request.getContextPath() + "/PacienteServlet?accion=menu");
     }
 
     /**
-     * Carga todos los catálogos que necesita el formulario del paciente.
+     * Carga los catálogos necesarios para el formulario del paciente.
      *
-     * Esto evita repetir múltiples líneas de carga en varias acciones.
+     * Estos datos alimentan los select:
+     * - tipo de documento
+     * - género
+     * - departamento
+     * - ciudad
+     * - estado civil
+     * - EPS / aseguradora
      */
     private void cargarCatalogosPaciente(HttpServletRequest request) {
         request.setAttribute("listaTiposDocumento", catalogoService.listarTiposDocumento());
@@ -320,9 +372,21 @@ public class PacienteServlet extends HttpServlet {
     }
 
     /**
-     * Recupera el doctor autenticado desde sesión.
+     * Carga la lista lateral de pacientes.
      *
-     * Si no existe, lanza una excepción controlada.
+     * Se usa en menú, registro, vista y edición para mantener
+     * la navegación lateral siempre disponible.
+     */
+    private void cargarListaPacientes(HttpServletRequest request, int doctorId) {
+        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorId);
+        request.setAttribute("listaPacientes", lista);
+    }
+
+    /**
+     * Recupera el doctor autenticado desde la sesión.
+     *
+     * Si no existe sesión válida, se lanza una excepción controlada.
+     * En condiciones normales, AuthFilter evita que esto ocurra.
      */
     private Doctor obtenerDoctorSesion(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
@@ -335,37 +399,34 @@ public class PacienteServlet extends HttpServlet {
     }
 
     /**
-     * Manejo centralizado de errores en acciones GET.
+     * Maneja errores ocurridos durante acciones GET.
      *
-     * Esto deja las respuestas más ordenadas mientras aún no tenemos
-     * todas las JSP finales completamente construidas.
+     * En vez de dejar la pantalla vacía, vuelve al menú con la lista
+     * de pacientes y muestra el mensaje de error.
      */
     private void manejarErrorGet(HttpServletRequest request,
                                  HttpServletResponse response,
-                                 String accion,
                                  String mensajeError)
             throws ServletException, IOException {
 
         request.setAttribute("mensajeError", mensajeError);
 
-        if ("nuevo".equals(accion) || "editar".equals(accion)) {
-            cargarCatalogosPaciente(request);
-            request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
-            return;
-        }
-
         Doctor doctorSesion = obtenerDoctorSesion(request);
-        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorSesion.getId());
-        request.setAttribute("listaPacientes", lista);
+        cargarListaPacientes(request, doctorSesion.getId());
 
         request.getRequestDispatcher("/WEB-INF/views/paciente/menu.jsp").forward(request, response);
     }
 
     /**
-     * Manejo centralizado de errores en acciones POST.
+     * Maneja errores ocurridos durante acciones POST.
      *
-     * En guardar/actualizar recargamos catálogos y devolvemos al formulario.
-     * En búsqueda, regresamos al menú con la lista disponible.
+     * Para guardar y actualizar:
+     * - recarga catálogos
+     * - conserva los parámetros enviados en el request
+     * - regresa al formulario
+     *
+     * Para búsqueda:
+     * - vuelve al menú con mensaje de error
      */
     private void manejarErrorPost(HttpServletRequest request,
                                   HttpServletResponse response,
@@ -375,16 +436,32 @@ public class PacienteServlet extends HttpServlet {
 
         request.setAttribute("mensajeError", mensajeError);
 
-        if ("guardar".equals(accion) || "actualizar".equals(accion)) {
+        Doctor doctorSesion = obtenerDoctorSesion(request);
+
+        if ("guardar".equals(accion)) {
             cargarCatalogosPaciente(request);
+            cargarListaPacientes(request, doctorSesion.getId());
+
             request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
             return;
         }
 
-        Doctor doctorSesion = obtenerDoctorSesion(request);
-        List<Paciente> lista = pacienteService.listarPacientesPorDoctor(doctorSesion.getId());
-        request.setAttribute("listaPacientes", lista);
+        if ("actualizar".equals(accion)) {
+            int idPaciente = RequestUtil.paramInt(request, "idPaciente");
 
+            Paciente paciente = pacienteService.obtenerPacientePorId(idPaciente, doctorSesion.getId());
+
+            request.setAttribute("paciente", paciente);
+            request.setAttribute("modoEdicion", true);
+
+            cargarCatalogosPaciente(request);
+            cargarListaPacientes(request, doctorSesion.getId());
+
+            request.getRequestDispatcher("/WEB-INF/views/paciente/registro-paciente.jsp").forward(request, response);
+            return;
+        }
+
+        cargarListaPacientes(request, doctorSesion.getId());
         request.getRequestDispatcher("/WEB-INF/views/paciente/menu.jsp").forward(request, response);
     }
 }

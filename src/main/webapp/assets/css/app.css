@@ -1,0 +1,1047 @@
+/* 
+    Created on : 19/04/2026, 7:24:28 p. m.
+    Author     : Carlos Vergara
+*/
+
+/*
+    =========================================================
+    APP.CSS - Immuno Track
+    =========================================================
+
+    Hoja de estilos principal para las pantallas internas del sistema.
+
+    Alcance:
+    - Menú principal.
+    - Header interno.
+    - Panel lateral de pacientes.
+    - Área de trabajo clínica.
+    - Registro, visualización y edición de pacientes.
+    - Cabecera reutilizable del paciente.
+    - Navegación interna: Registro, Historia, Medicina y Control.
+
+    Nota:
+    Las pantallas públicas de acceso usan auth.css.
+    Las pantallas internas del sistema usan app.css.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/*
+    =========================================================
+    Variables globales
+    =========================================================
+
+    Centralizar estos valores permite mantener consistencia visual
+    y ajustar el diseño sin modificar cada clase individualmente.
+*/
+
+:root {
+    --imt-font: 'Space Grotesk', sans-serif;
+
+    --imt-bg: #f6f7f9;
+    --imt-surface: #ffffff;
+    --imt-sidebar: #f8f9fb;
+    --imt-border: #e6e8ec;
+    --imt-input: #f0f1f4;
+
+    --imt-text: #1f2933;
+    --imt-muted: #7b8490;
+    --imt-soft: #a0a7b0;
+
+    --imt-primary: #075f9f;
+    --imt-primary-hover: #064f86;
+
+    --imt-danger: #b42318;
+    --imt-danger-bg: #fff1f2;
+    --imt-danger-border: #fecdd3;
+
+    --imt-radius-sm: 8px;
+    --imt-radius-md: 12px;
+    --imt-radius-lg: 16px;
+
+    --imt-topbar-height: 78px;
+
+    /*
+        El ancho original del sidebar 
+        Se aumenta aproximadamente un 30% para mejorar lectura,
+        búsqueda y listado lateral de pacientes.
+    */
+    --imt-sidebar-width: 350px;
+
+    /*
+        Ancho máximo del contenido clínico.
+        Evita que formularios grandes se estiren demasiado en pantallas amplias.
+    */
+    --imt-workspace-max-width: 1500px;
+}
+
+/*
+    =========================================================
+    Base del documento
+    =========================================================
+*/
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    font-family: var(--imt-font);
+    background: var(--imt-bg);
+    color: var(--imt-text);
+}
+
+/*
+    =========================================================
+    Estructura principal interna
+    =========================================================
+
+    El sistema usa:
+    - header superior fijo;
+    - sidebar izquierdo fijo;
+    - área de trabajo derecha con scroll propio.
+
+    Esto evita que el botón "Nuevo Registro" y la navegación principal
+    desaparezcan cuando el contenido del formulario crece.
+*/
+
+.imt-shell {
+    height: 100vh;
+    min-height: 100vh;
+    background: var(--imt-bg);
+    overflow: hidden;
+}
+
+.imt-main {
+    height: calc(100vh - var(--imt-topbar-height));
+    margin-top: var(--imt-topbar-height);
+    overflow: hidden;
+}
+
+/*
+    =========================================================
+    Header superior fijo
+    =========================================================
+*/
+
+.imt-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    height: var(--imt-topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 32px;
+    background: var(--imt-surface);
+    border-bottom: 1px solid var(--imt-border);
+}
+
+/*
+    Marca institucional del header.
+
+    Estructura esperada en JSP:
+    .imt-brand.imt-brand-lockup
+        .imt-header-logo-box
+            img.imt-header-logo
+        .imt-brand-separator
+        .imt-brand-text
+            .imt-brand-title
+            .imt-brand-subtitle
+*/
+
+.imt-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.imt-brand-lockup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+/*
+    Caja fija del logo.
+
+    La caja define el espacio real dentro del header.
+    La imagen interna puede escalarse visualmente sin empujar el texto IMT.
+*/
+
+.imt-header-logo-box {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    max-width: 46px;
+    min-height: 46px;
+    max-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 46px;
+    overflow: visible;
+}
+
+/*
+    Logo interno.
+
+    El transform aumenta visualmente el símbolo, pero no modifica
+    el ancho real reservado por la caja.
+*/
+
+.imt-header-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    display: block;
+
+    transform: scale(3.5);
+    transform-origin: center;
+}
+
+.imt-brand-separator {
+    width: 1px;
+    height: 36px;
+    background: rgba(31, 41, 51, 0.16);
+    flex: 0 0 1px;
+}
+
+.imt-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.imt-brand-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.imt-brand-subtitle {
+    margin: 2px 0 0 0;
+    font-size: 0.78rem;
+    color: var(--imt-muted);
+}
+
+/*
+    Marca anterior basada en texto IMT dentro de un cuadro.
+    Se conserva por compatibilidad si alguna vista antigua todavía la usa.
+*/
+
+.imt-logo-mark {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(7, 95, 159, 0.25);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--imt-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/*
+    Acciones superiores:
+    - perfil del doctor;
+    - dark mode;
+    - configuración;
+    - cerrar sesión.
+*/
+
+.imt-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.doctor-chip {
+    min-height: 42px;
+    padding: 6px 14px 6px 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--imt-border);
+    border-radius: 12px;
+    background: #ffffff;
+
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.doctor-chip img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.top-icon-btn {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+
+    color: #111827;
+    font-size: 1.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.top-icon-btn:hover {
+    background: #f1f3f5;
+    color: #111827;
+}
+
+.logout-btn {
+    color: var(--imt-danger);
+}
+
+.logout-btn:hover {
+    color: var(--imt-danger);
+}
+
+/*
+    =========================================================
+    Sidebar fijo de pacientes
+    =========================================================
+
+    El sidebar queda fijo debajo del header.
+    Su contenido puede hacer scroll si la lista de pacientes crece,
+    pero el botón "Nuevo Registro" permanece visible.
+*/
+
+.imt-sidebar {
+    position: fixed;
+    top: var(--imt-topbar-height);
+    left: 0;
+    bottom: 0;
+    z-index: 900;
+
+    width: var(--imt-sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--imt-sidebar);
+    border-right: 1px solid var(--imt-border);
+    overflow: hidden;
+}
+
+.sidebar-content {
+    flex: 1 1 auto;
+    padding: 22px 28px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-title {
+    margin: 0 0 22px 0;
+
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+
+    color: #2f3742;
+}
+
+/*
+    Buscador lateral por documento.
+*/
+
+.patient-search {
+    display: flex;
+    margin-bottom: 28px;
+}
+
+.patient-search input {
+    height: 44px;
+
+    border: 1px solid var(--imt-border);
+    border-radius: 8px 0 0 8px;
+    background: #ffffff;
+
+    font-size: 0.9rem;
+    padding: 0 14px;
+    box-shadow: none;
+}
+
+.patient-search input:focus {
+    border-color: rgba(7, 95, 159, 0.35);
+    box-shadow: 0 0 0 0.18rem rgba(7, 95, 159, 0.08);
+}
+
+.patient-search button {
+    width: 48px;
+
+    border: 1px solid var(--imt-border);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    background: #ffffff;
+
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/*
+    Estado vacío del sidebar.
+*/
+
+.patient-empty {
+    margin-top: 160px;
+    padding: 28px 18px;
+
+    border: 1px dashed #cfd4dc;
+    border-radius: 12px;
+
+    color: var(--imt-muted);
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+/*
+    Lista lateral de pacientes.
+*/
+
+.patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.patient-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 8px;
+    border-radius: 10px;
+
+    color: #2f3742;
+    text-decoration: none;
+
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.patient-item:hover {
+    background: #eef2f6;
+    color: #111827;
+}
+
+/*
+    Indicador visual por defecto del paciente en la lista.
+    Se usa cuando no hay imagen de perfil disponible.
+*/
+
+.patient-dot {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+
+    border-radius: 50%;
+    flex: 0 0 15px;
+
+    background: linear-gradient(135deg, #075f9f, #15a37f);
+}
+
+/*
+    Clases preparadas para reemplazar patient-dot por avatar real
+    cuando el JSP de la lista lateral renderice foto_url.
+*/
+
+.patient-list-avatar {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #075f9f, #15a37f);
+    color: #ffffff;
+
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.patient-list-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/*
+    Footer fijo dentro del sidebar.
+    Mantiene visible el botón Nuevo Registro.
+*/
+
+.sidebar-footer {
+    flex: 0 0 auto;
+    padding: 22px 28px;
+
+    border-top: 1px solid var(--imt-border);
+    background: var(--imt-sidebar);
+}
+
+.new-record-btn {
+    width: 100%;
+    min-height: 54px;
+
+    border: none;
+    border-radius: 4px;
+    background: var(--imt-primary);
+
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.new-record-btn:hover {
+    background: var(--imt-primary-hover);
+    color: #ffffff;
+}
+
+/*
+    =========================================================
+    Área de trabajo derecha
+    =========================================================
+
+    El scroll principal de las pantallas internas ocurre aquí.
+*/
+
+.workspace {
+    height: calc(100vh - var(--imt-topbar-height));
+    margin-left: var(--imt-sidebar-width);
+
+    padding: 28px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/*
+    Tarjeta base del área de trabajo inicial.
+*/
+
+.workspace-card {
+    width: min(100%, var(--imt-workspace-max-width));
+    min-height: calc(100vh - var(--imt-topbar-height) - 56px);
+
+    margin: 0 auto;
+    padding: 48px clamp(48px, 6vw, 150px);
+    box-sizing: border-box;
+
+    background: var(--imt-surface);
+    border: 1px solid rgba(230, 232, 236, 0.75);
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.workspace-empty {
+    max-width: 560px;
+}
+
+.workspace-kicker {
+    margin-bottom: 10px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    color: var(--imt-muted);
+}
+
+.workspace-title {
+    margin: 0 0 14px 0;
+
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.workspace-text {
+    margin: 0;
+
+    color: var(--imt-muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+/*
+    Mensajes de error o advertencia funcional.
+*/
+
+.error-box,
+.patient-form-alert {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+
+    border-radius: 12px;
+    background: var(--imt-danger-bg);
+    border: 1px solid var(--imt-danger-border);
+
+    color: #9f1239;
+    font-size: 0.92rem;
+}
+
+/*
+    =========================================================
+    Formulario de paciente
+    =========================================================
+
+    Una sola estructura visual se utiliza para:
+    - nuevo registro;
+    - visualización del paciente;
+    - edición del paciente.
+*/
+
+.patient-workspace-card {
+    width: min(100%, var(--imt-workspace-max-width));
+    min-height: calc(100vh - var(--imt-topbar-height) - 56px);
+
+    margin: 0 auto;
+    padding: 34px clamp(70px, 7vw, 180px);
+    box-sizing: border-box;
+
+    background: var(--imt-surface);
+    border: 1px solid rgba(230, 232, 236, 0.75);
+    border-radius: 6px;
+}
+
+/*
+    Cabecera del formulario.
+*/
+
+.patient-form-header {
+    width: 100%;
+    margin-bottom: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    box-sizing: border-box;
+}
+
+.patient-form-title {
+    margin: 0;
+
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+
+    color: var(--imt-text);
+}
+
+/*
+    Se conserva por compatibilidad si alguna vista todavía usa kicker.
+*/
+
+.patient-form-kicker {
+    margin-bottom: 8px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    color: var(--imt-muted);
+}
+
+/*
+    Cabecera reutilizable del paciente.
+    Se utiliza en Registro, Historia, Medicina y Control.
+*/
+
+.patient-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.patient-header-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patient-avatar {
+    border-radius: 50%;
+    overflow: hidden;
+    flex: 0 0 auto;
+
+    background: linear-gradient(135deg, #075f9f, #15a37f);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.patient-avatar-sm {
+    width: 15px;
+    height: 15px;
+    font-size: 0.55rem;
+}
+
+.patient-avatar-lg {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    max-width: 54px;
+
+    font-size: 0.95rem;
+}
+
+.patient-avatar-img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+/*
+    Navegación interna del paciente.
+*/
+
+.patient-tabs {
+    width: 100%;
+    margin: 8px 0 30px 0;
+
+    display: flex;
+    gap: 24px;
+
+    border-bottom: 1px solid var(--imt-border);
+
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.patient-tab {
+    padding: 0 0 12px 0;
+
+    border: none;
+    background: transparent;
+
+    color: var(--imt-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.patient-tab:hover {
+    color: var(--imt-primary);
+}
+
+.patient-tab.active {
+    color: var(--imt-primary);
+    border-bottom: 2px solid var(--imt-primary);
+}
+
+/*
+    Grilla del formulario.
+
+    minmax(0, 1fr) evita desbordes internos cuando un input
+    o select tiene contenido largo.
+*/
+
+.patient-form-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+
+    box-sizing: border-box;
+}
+
+.patient-form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.patient-form-group label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #4b5563;
+}
+
+.patient-form-group input,
+.patient-form-group select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--imt-input);
+
+    color: var(--imt-text);
+    font-size: 0.96rem;
+
+    padding: 0.78rem 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.patient-form-group input:focus,
+.patient-form-group select:focus {
+    border-color: rgba(7, 95, 159, 0.35);
+    box-shadow: 0 0 0 0.18rem rgba(7, 95, 159, 0.08);
+    background: #f4f6f8;
+}
+
+.patient-form-group input:disabled,
+.patient-form-group select:disabled {
+    opacity: 1;
+    color: #374151;
+    background: #f3f4f6;
+    cursor: default;
+}
+
+/*
+    Acciones del formulario.
+*/
+
+.patient-form-actions {
+    margin-top: 34px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.patient-action-btn {
+    min-width: 120px;
+    min-height: 46px;
+
+    border: none;
+    border-radius: 4px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patient-action-primary {
+    background: var(--imt-primary);
+    color: #ffffff;
+}
+
+.patient-action-primary:hover {
+    background: var(--imt-primary-hover);
+    color: #ffffff;
+}
+
+.patient-action-secondary {
+    background: #e9ecef;
+    color: #374151;
+}
+
+.patient-action-secondary:hover {
+    background: #dde2e7;
+    color: #111827;
+}
+
+.patient-action-danger {
+    background: var(--imt-danger);
+    color: #ffffff;
+}
+
+.patient-action-danger:hover {
+    background: #991b1b;
+    color: #ffffff;
+}
+
+.patient-action-disabled {
+    background: #d7dce2;
+    color: #7b8490;
+    cursor: not-allowed;
+}
+
+/*
+    =========================================================
+    Responsive
+    =========================================================
+*/
+
+@media (max-width: 1400px) {
+    .workspace-card,
+    .patient-workspace-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    .imt-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .imt-topbar {
+        position: sticky;
+        top: 0;
+        height: var(--imt-topbar-height);
+    }
+
+    .imt-main {
+        height: auto;
+        margin-top: 0;
+        overflow: visible;
+    }
+
+    .imt-sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+
+        width: 100%;
+        overflow: visible;
+
+        border-right: none;
+        border-bottom: 1px solid var(--imt-border);
+    }
+
+    .sidebar-content {
+        overflow: visible;
+    }
+
+    .workspace {
+        height: auto;
+        margin-left: 0;
+
+        padding: 18px;
+        overflow: visible;
+    }
+
+    .workspace-card,
+    .patient-workspace-card {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .patient-empty {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .patient-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-tabs {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .patient-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .patient-action-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .imt-topbar {
+        padding: 0 18px;
+    }
+
+    .imt-brand-title {
+        font-size: 1.7rem;
+    }
+
+    .doctor-chip span {
+        display: none;
+    }
+
+    .workspace-card,
+    .patient-workspace-card {
+        padding: 28px 20px;
+    }
+
+    .patient-form-title {
+        font-size: 1.65rem;
+    }
+}

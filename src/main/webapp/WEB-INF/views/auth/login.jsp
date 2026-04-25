@@ -26,7 +26,21 @@
 
     <div class="auth-panel">
         <div class="auth-panel-inner">
-            <div class="auth-brand">IMT</div>
+            
+            <%-- logo --%>
+            <div class="auth-brand-lockup">
+                <span class="auth-brand-logo-box">
+                    <img
+                        class="auth-brand-logo"
+                        src="https://i.ibb.co/6ckj3Z9S/700022db-4e5a-4b82-b949-ce860df45d62.png"
+                        alt="Logo Immuno Track"
+                    >
+                </span>
+                <span class="auth-brand-separator"></span>
+                <div class="auth-brand-text">IMT</div>
+            </div>
+            
+            
             <h1 class="auth-title">Acceso al Portal</h1>
             <p class="auth-subtitle">Clinical Sanctuary &amp; Immune Tracking</p>
 
