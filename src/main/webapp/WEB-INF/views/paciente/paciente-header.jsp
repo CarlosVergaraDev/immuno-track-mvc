@@ -142,12 +142,12 @@
         </a>
 
         <a class="patient-tab <%= "historia".equals(activeTab) ? "active" : "" %>"
-           href="#">
+           href="<%= request.getContextPath() %>/HistoriaServlet?accion=ver&idPaciente=<%= paciente.getId() %>">
             Historia
         </a>
 
         <a class="patient-tab <%= "medicina".equals(activeTab) ? "active" : "" %>"
-           href="#">
+           href="<%= request.getContextPath() %>/MedicamentoServlet?accion=ver&idPaciente=<%= paciente.getId() %>">
             Medicina
         </a>
 

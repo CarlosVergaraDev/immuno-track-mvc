@@ -1045,3 +1045,467 @@ body {
         font-size: 1.65rem;
     }
 }
+
+
+/*
+    =========================================================
+    Módulo de Historia Médica
+    =========================================================
+
+    Estilos específicos para historia.jsp.
+
+    Objetivo:
+    - Dar mayor respiración visual a cada sección clínica.
+    - Separar correctamente labels, inputs, botones y mensajes.
+    - Ubicar los indicadores "Registro único", "Múltiples registros"
+      y "Catálogo" en la parte inferior derecha del encabezado.
+    - Mantener una estructura limpia, legible y funcional.
+*/
+
+/*
+    Bloque introductorio del módulo.
+*/
+.patient-workspace-card .clinical-module-intro {
+    margin-bottom: 38px;
+    padding: 26px 30px;
+
+    border: 1px solid var(--imt-border);
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.patient-workspace-card .clinical-module-intro h3 {
+    margin: 0 0 12px 0;
+
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+
+    color: var(--imt-text);
+}
+
+.patient-workspace-card .clinical-module-intro p {
+    max-width: 980px;
+    margin: 0;
+
+    color: #5f6875;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+/*
+    Contenedor de secciones clínicas.
+
+    Se deja en una sola columna para evitar que los formularios
+    queden estrechos o visualmente saturados.
+*/
+.patient-workspace-card .clinical-section-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 38px;
+}
+
+/*
+    Tarjeta principal de cada bloque clínico.
+*/
+.patient-workspace-card .clinical-section {
+    margin-bottom: 38px;
+    padding: 36px 38px;
+
+    border: 1px solid var(--imt-border);
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+/*
+    Encabezado de cada sección.
+
+    El título queda a la izquierda y el indicador funcional
+    queda alineado abajo a la derecha.
+*/
+.patient-workspace-card .clinical-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+
+    margin-bottom: 34px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #edf0f3;
+}
+
+.patient-workspace-card .clinical-section-header h4 {
+    margin: 0;
+
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    color: var(--imt-text);
+}
+
+/*
+    Textos pequeños del encabezado:
+    - Registro único
+    - Múltiples registros
+    - Catálogo
+*/
+.patient-workspace-card .clinical-section-header span {
+    display: inline-block;
+
+    margin-top: 22px;
+    margin-bottom: 6px;
+
+    color: #5f6875;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/*
+    Formulario interno de cada sección clínica.
+*/
+.patient-workspace-card .clinical-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/*
+    Grilla interna para diagnóstico base y formularios amplios.
+*/
+.patient-workspace-card .clinical-section .patient-form-grid {
+    gap: 30px 36px;
+}
+
+/*
+    Grupo de campo clínico.
+*/
+.patient-workspace-card .clinical-section .patient-form-group {
+    gap: 0;
+    margin-bottom: 18px;
+}
+
+/*
+    Etiquetas de campos.
+
+    Mejora especialmente textos como "Información", que antes quedaban
+    muy pegados al input o al campo anterior.
+*/
+.patient-workspace-card .clinical-section .patient-form-group label {
+    display: block;
+
+    margin-top: 14px;
+    margin-bottom: 12px;
+
+    color: #4b5563;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/*
+    Inputs y selects del módulo.
+*/
+.patient-workspace-card .clinical-section .patient-form-group input,
+.patient-workspace-card .clinical-section .patient-form-group select {
+    min-height: 54px;
+    width: 100%;
+}
+
+/*
+    Contenedor del botón de diagnóstico base.
+*/
+.patient-workspace-card .clinical-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+/*
+    Botones internos del módulo Historia Médica.
+
+    Aplica para:
+    - Guardar diagnóstico
+    - Agregar
+
+    Todos quedan alineados a la derecha, con el mismo ancho visual
+    y con margen superior e inferior uniforme.
+*/
+.patient-workspace-card .clinical-form .patient-action-btn,
+.patient-workspace-card .clinical-form-actions .patient-action-btn {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
+
+    align-self: flex-end !important;
+
+    margin-top: 30px !important;
+    margin-bottom: 16px !important;
+}
+
+/*
+    El contenedor del botón de diagnóstico también conserva alineación derecha.
+*/
+.patient-workspace-card .clinical-form-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+
+    margin-top: 32px !important;
+    margin-bottom: 16px !important;
+}
+
+/*
+    Listado de registros clínicos agregados.
+*/
+.patient-workspace-card .clinical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    margin-top: 34px;
+    margin-bottom: 14px;
+}
+
+/*
+    Cada registro agregado dentro de una sección.
+*/
+.patient-workspace-card .clinical-list-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 22px 24px;
+    margin-bottom: 6px;
+
+    border-radius: 12px;
+    background: #f8f9fb;
+    border: 1px solid #edf0f3;
+}
+
+.patient-workspace-card .clinical-list-item strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--imt-text);
+}
+
+.patient-workspace-card .clinical-list-item p {
+    margin-top: 6px;
+    margin-bottom: 4px;
+
+    color: #5f6875;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/*
+    Enlace de eliminación dentro de cada registro.
+*/
+.patient-workspace-card .clinical-list-item a {
+    flex: 0 0 auto;
+
+    margin-top: 2px;
+
+    color: var(--imt-danger);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.patient-workspace-card .clinical-list-item a:hover {
+    text-decoration: underline;
+}
+
+/*
+    Mensajes predeterminados:
+    - Sin comorbilidades registradas.
+    - Sin alergias registradas.
+    - Sin antecedentes registrados.
+    - Sin hábitos registrados.
+*/
+.patient-workspace-card .clinical-empty {
+    margin-top: 32px;
+    margin-bottom: 14px;
+
+    padding: 22px 20px;
+
+    border-radius: 12px;
+    background: #f8f9fb;
+    border: 1px dashed #cfd4dc;
+
+    color: #5f6875;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+
+/*
+    Adaptación responsive.
+*/
+@media (max-width: 768px) {
+    .patient-workspace-card .clinical-section {
+        padding: 24px;
+    }
+
+    .patient-workspace-card .clinical-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .patient-workspace-card .clinical-section-header span {
+        text-align: left;
+        margin-top: 6px;
+        margin-bottom: 4px;
+    }
+
+    .patient-workspace-card .clinical-list-item {
+        flex-direction: column;
+    }
+
+    .patient-workspace-card .clinical-form-actions {
+        justify-content: stretch;
+    }
+
+    .patient-workspace-card .clinical-form-actions .patient-action-btn,
+    .patient-workspace-card .clinical-form .patient-action-btn {
+        width: 100%;
+    }
+}
+
+
+/*
+    Textareas del módulo Historia Médica.
+
+    Se usan para campos de información clínica donde el doctor necesita
+    escribir observaciones más amplias que una sola línea.
+*/
+.patient-workspace-card .clinical-section .patient-form-group textarea {
+    width: 100% !important;
+    min-height: 120px !important;
+    max-width: 100% !important;
+
+    padding: 14px 16px !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    background: var(--imt-input) !important;
+
+    color: var(--imt-text) !important;
+    font-size: 0.96rem !important;
+    font-family: var(--imt-font) !important;
+    line-height: 1.45 !important;
+
+    resize: vertical !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+
+.patient-workspace-card .clinical-section .patient-form-group textarea:focus {
+    border-color: rgba(7, 95, 159, 0.35) !important;
+    box-shadow: 0 0 0 0.18rem rgba(7, 95, 159, 0.08) !important;
+    background: #f4f6f8 !important;
+}
+
+.patient-workspace-card .clinical-section .patient-form-group textarea:disabled {
+    opacity: 1 !important;
+    color: #374151 !important;
+    background: #f3f4f6 !important;
+    cursor: default !important;
+}
+
+/*
+    =========================================================
+    Ajuste puntual - Diagnóstico base y botones Historia
+    =========================================================
+*/
+
+/*
+    Diagnóstico base:
+    coloca "Diagnóstico" e "Información" uno debajo del otro,
+    evitando que queden en dos columnas.
+*/
+.patient-workspace-card .clinical-module-intro + .clinical-section .patient-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+}
+
+/*
+    Reduce el espacio vertical de los botones aproximadamente al 50%.
+    Aplica para:
+    - Guardar diagnóstico
+    - Agregar
+*/
+.patient-workspace-card .clinical-form .patient-action-btn,
+.patient-workspace-card .clinical-form-actions .patient-action-btn {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
+
+    align-self: flex-end !important;
+
+    margin-top: 10px !important;
+    margin-bottom: 4px !important;
+}
+
+/*
+    Reduce también el margen del contenedor del botón de diagnóstico base.
+*/
+.patient-workspace-card .clinical-form-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+
+    margin-top: 10px !important;
+    margin-bottom: 4px !important;
+}
+
+/*
+    =========================================================
+    Módulo de Medicamentos
+    =========================================================
+    Ajustes puntuales para medicina.jsp.
+*/
+
+.patient-workspace-card .medication-observation-field {
+    grid-column: 1 / -1;
+}
+
+.patient-workspace-card .medication-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 0 0 auto;
+}
+
+.patient-workspace-card .medication-actions a {
+    color: var(--imt-primary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.patient-workspace-card .medication-actions a:last-child {
+    color: var(--imt-danger);
+}
+
+.patient-workspace-card .medication-actions a:hover {
+    text-decoration: underline;
+}
+
+.patient-workspace-card .medication-list-item {
+    align-items: flex-start;
+}
